@@ -54,10 +54,12 @@ footer{background:#0d241a;color:#c6d3c7;padding:28px 0;text-align:center;font-si
 <footer><div class="wrap">© <span id="year"></span> <strong>نخيل وشبوك المملكة</strong> — جميع الحقوق محفوظة</div></footer><a class="float" href="https://wa.me/966555259287" aria-label="واتساب">☏</a>
 <script>document.getElementById('year').textContent=new Date().getFullYear();function sendRequest(e){e.preventDefault();const n=document.getElementById('name').value,s=document.getElementById('service').value,d=document.getElementById('details').value;const msg='السلام عليكم، أنا '+n+'، أرغب في طلب خدمة: '+s+'. تفاصيل الطلب: '+(d||'لا توجد تفاصيل إضافية');window.open('https://wa.me/966555259287?text='+encodeURIComponent(msg),'_blank')}</script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.addEventListener('copy',e=>e.preventDefault());document.addEventListener('cut',e=>e.preventDefault());
 (async function(){
+ await new Promise(resolve=>{if(window.supabase){resolve();return;}const started=Date.now();const timer=setInterval(()=>{if(window.supabase||Date.now()-started>7000){clearInterval(timer);resolve();}},100);});
+ if(!window.supabase){console.warn("Media service unavailable; showing the public site without uploaded media.");return;}
  const client=supabase.createClient('https://ymippxfefvysnxcahjyg.supabase.co','sb_publishable_GKswZvyazhZYhJ6IUUGbUQ_v8Cw98sx');
  const bucket='abuabdullah-media';
  const labels={palm_supply:'توريد وزراعة النخيل',landscaping:'تنسيق الحدائق',tree_transport:'توريد ونقل الأشجار والشتلات',fencing:'تنفيذ وتركيب الشبوك',farm_maintenance:'صيانة المزارع',gallery:'معرض الأعمال',advertisements:'الإعلانات'};
